@@ -1,13 +1,15 @@
 import React, { useState } from 'react';
-import { ShoppingBag, Menu, X, User, Search } from 'lucide-react';
+import { ShoppingBag, Menu, X, User, Search, Sparkles } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Link, useLocation } from 'react-router-dom';
 import { useCart } from '../../context/CartContext';
 import { SearchModal } from './SearchModal';
+import { AIStylistModal } from './AIStylistModal';
 
 export const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [isAIStylistOpen, setIsAIStylistOpen] = useState(false);
   const { cartCount, openCart } = useCart();
   const location = useLocation();
 
@@ -49,6 +51,12 @@ export const Navbar = () => {
           </div>
 
           <div className="flex items-center gap-6">
+            <button 
+              onClick={() => setIsAIStylistOpen(true)}
+              className="p-2 text-zinc-400 hover:text-white transition-colors group cursor-pointer hidden md:block"
+            >
+              <Sparkles className="w-5 h-5 group-hover:scale-110 transition-transform duration-300" />
+            </button>
             <button 
               onClick={() => setIsSearchOpen(true)}
               className="p-2 text-zinc-400 hover:text-white transition-colors group cursor-pointer"
@@ -145,6 +153,7 @@ export const Navbar = () => {
         )}
       </AnimatePresence>
       <SearchModal isOpen={isSearchOpen} onClose={() => setIsSearchOpen(false)} />
+      <AIStylistModal isOpen={isAIStylistOpen} onClose={() => setIsAIStylistOpen(false)} />
     </>
   );
 };

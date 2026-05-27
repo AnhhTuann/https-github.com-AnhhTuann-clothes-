@@ -10,6 +10,7 @@ import { Checkout } from './pages/Checkout';
 import { Auth } from './pages/Auth';
 import { Admin } from './pages/Admin';
 import { CustomerPortal } from './pages/CustomerPortal';
+import { NotFound } from './pages/NotFound';
 
 export default function App() {
   return (
@@ -26,6 +27,7 @@ export default function App() {
           </Route>
           <Route path="/auth" element={<Auth />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </CartProvider>
     </BrowserRouter>
